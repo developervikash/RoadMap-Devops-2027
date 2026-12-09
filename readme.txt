@@ -27,9 +27,7 @@ Now the real question: where does the journey start? Here's the roadmap (from Sh
 1️⃣1️⃣ Observability (Prometheus, Grafana): metrics, logs, dashboards and alerts.
 1️⃣2️⃣ Agentic AI: use AI agents to debug incidents and automate repetitive ops work. This is the new skill for 2027.
 
-💡 My advice: don't jump straight to Kubernetes & AI. Start with Linux → Git → Docker → CI/CD → AWS and build a small project at each step. Projects teach more than tutorials.
-## Learning Goals
-
+💡 My advice: don't jump straight to Kubernetes & AI. Start with Linux → Git → Docker → CI/CD → AWS and build a small project at each step
 - Linux Fundamentals
 - Git and GitHub
 - Docker
