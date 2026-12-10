@@ -1,0 +1,122 @@
+==============================================================
+ ADVANCED LINUX TRICKS (that very few people know)
+==============================================================
+
+
+1. RECOVER A DELETED FILE
+--------------------------------------------------------------
+If a process still has the file open, it can be recovered.
+
+    lsof +L1                              # list deleted but open files
+    cp /proc/<PID>/fd/<N> recovered_file
+
+
+2. CREATE A CONTAINER WITHOUT DOCKER
+--------------------------------------------------------------
+Docker uses namespaces and cgroups under the hood.
+
+    sudo unshare --fork --pid --mount-proc --uts bash
+
+You now have a separate PID namespace; ps will show only a
+couple of processes.
+
+
+3. RUN A COMMAND WITH RESOURCE LIMITS
+--------------------------------------------------------------
+    systemd-run --scope -p MemoryMax=500M -p CPUQuota=30% ./heavy_script.sh
+
+
+4. MAKE A FILE UNDELETABLE AND UNEDITABLE, EVEN BY ROOT
+--------------------------------------------------------------
+    sudo chattr +i important.conf         # make immutable
+    lsattr important.conf
+    sudo chattr -i important.conf         # undo
+
+
+5. MAGIC SYSRQ: SAFELY REBOOT A HUNG SYSTEM
+--------------------------------------------------------------
+When the system freezes, press these keys slowly, one at a time:
+
+    Alt + SysRq + R E I S U B
+
+This safely syncs disks, unmounts filesystems and reboots.
+Enable it first:
+
+    echo 1 | sudo tee /proc/sys/kernel/sysrq
+
+
+6. NETWORKING IN BASH WITHOUT curl OR nc
+--------------------------------------------------------------
+    exec 3<>/dev/tcp/example.com/80
+    printf "GET / HTTP/1.0\r\nHost: example.com\r\n\r\n" >&3
+    cat <&3
+
+/dev/tcp is a bash built-in feature.
+
+
+7. MOVE A RUNNING PROCESS TO ANOTHER TERMINAL
+--------------------------------------------------------------
+    reptyr <PID>
+
+Useful before an SSH session disconnects (or just use tmux).
+
+
+8. SEE WHAT A PROCESS IS DOING FROM THE INSIDE
+--------------------------------------------------------------
+    strace -p <PID> -f -e trace=network,file
+    perf top
+    sudo bpftrace -e 'tracepoint:syscalls:sys_enter_openat { printf("%s %s\n", comm, str(args->filename)); }'
+
+The last command shows, live, every file opened by any process
+on the system (eBPF).
+
+
+9. PROCESS SUBSTITUTION
+--------------------------------------------------------------
+    diff <(ls dir1) <(ls dir2)
+
+Compare the output of two commands without creating temporary
+files.
+
+
+10. CPU PINNING AND I/O PRIORITY
+--------------------------------------------------------------
+    taskset -c 0,1 ./app                          # run only on cores 0 and 1
+    ionice -c3 tar czf backup.tgz /data           # idle I/O priority
+
+
+11. HIJACK A LIBRARY (LD_PRELOAD)
+--------------------------------------------------------------
+    LD_PRELOAD=./mylib.so ./program
+
+Lets you override functions (such as time() or open()) of any
+dynamically linked program. Very powerful for debugging and
+testing.
+
+
+12. LOAD A NEW KERNEL WITHOUT A FULL REBOOT
+--------------------------------------------------------------
+    sudo kexec -l /boot/vmlinuz --initrd=/boot/initrd.img --reuse-cmdline
+    sudo kexec -e
+
+Skips BIOS/firmware, so the reboot is much faster.
+
+
+13. WATCH FILE CHANGES LIVE
+--------------------------------------------------------------
+    inotifywait -m -r -e modify,create,delete /path
+
+
+14. COMPRESSED SWAP IN RAM
+--------------------------------------------------------------
+zram creates compressed swap inside RAM itself. It makes a big
+difference on low-RAM machines.
+
+    sudo modprobe zram
+    # or use your distro's zram-generator / zram-tools package
+
+
+==============================================================
+ END
+==============================================================
+
