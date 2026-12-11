@@ -1,0 +1,45 @@
+AWS EC2 Instance Documentation
+1. Instance Overview
+Instance Name       : devops-jeet
+Creation Date       : 11 December 2026
+Operating System    : Ubuntu (Linux)
+AWS Region          : us-east-1
+Purpose             : DevOps Practice, Lab Environment & Learning Roadmap
+2. Storage (EBS) Configuration
+Volume Type         : General Purpose SSD (gp3)
+Initial Size        : 8 GiB
+Planned/Target Size : 25 GiB (Planned expansion for upcoming DevOps tools)
+Volume ID           : <vol-xxxxxxxxxxxxxxxxx>  <-- [Update your Volume ID here]
+3. Connection & Access (SSH)
+Default Username    : ubuntu
+Key Pair Location   : ~/AWS/<DevopsJeetKeypair>.pem
+Quick Connect Commands (Linux / macOS):
+chmod 400 ~/AWS/<DevopsJeetKeypair>.pem
+ssh -i ~/AWS/<your-key-name>.pem ubuntu@<your-ec2-public-ip>
+4. Security & Networking Checklist
+[ ] SSH (Port 22) restricted to My IP
+[ ] HTTP (Port 80) / HTTPS (Port 443) configured for web server labs
+[ ] Custom TCP ports opened only as needed for containers/apps
+5. DevOps Learning Roadmap (Lab Tracker)
+Phase 1: Linux & Server Fundamentals
+[x] Launch and connect to AWS EC2 Ubuntu instance
+[ ] Master essential Linux CLI commands, file permissions, and process management
+[ ] Configure basic firewall (UFW) and system updates (apt update && apt upgrade)
+Phase 2: Version Control & Web Servers
+[ ] Git & GitHub workflow (clone, commit, push, branch, pull requests)
+[ ] Install and configure Nginx / Apache web server
+[ ] Host a static website and configure reverse proxy
+Phase 3: Containerization (Docker)
+[ ] Install Docker Engine on Ubuntu
+[ ] Build custom Docker images using Dockerfile
+[ ] Run multi-container applications with Docker Compose
+Phase 4: CI/CD Pipelines
+[ ] Set up GitHub Actions or Jenkins
+[ ] Automate build, test, and deployment workflows to EC2
+Phase 5: Infrastructure as Code & Orchestration
+[ ] Terraform basics (provision AWS resources via code)
+[ ] Kubernetes fundamentals (Pods, Deployments, Services using Minikube/k3s)
+Phase 6: Monitoring & Logging
+[ ] Server monitoring with AWS CloudWatch / Prometheus & Grafana
+[ ] Log management and troubleshooting
+
