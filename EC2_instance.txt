@@ -42,4 +42,10 @@ Phase 5: Infrastructure as Code & Orchestration
 Phase 6: Monitoring & Logging
 [ ] Server monitoring with AWS CloudWatch / Prometheus & Grafana
 [ ] Log management and troubleshooting
+Here are 5 striking facts about AWS:
 
+One region can break the internet: AWS's us-east-1 (N. Virginia) region has had outages that took down Netflix, Snapchat, Fortnite, banking apps and more at the same time, because so much of the web depends on it.
+AWS Snowmobile: AWS built a 45-foot truck that can physically haul up to 100 petabytes of data, so a company can "drive" its data centre into the cloud.
+The profit machine: AWS is a fraction of Amazon's revenue, yet it generates the majority of Amazon's operating profit.
+Leaked keys, huge bills: If you accidentally push your AWS access keys to a public GitHub repo, bots can find them within minutes and spin up crypto-mining servers, leaving you with a bill of thousands of dollars overnight.
+Misconfiguration is the real danger: In the 2019 Capital One breach, a misconfigured AWS firewall exposed data of about 100 million customers, which shows that the cloud is only as secure as the person configuring it.
