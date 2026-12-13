@@ -1,6 +1,4 @@
-==============================================================
  ADVANCED LINUX TRICKS (that very few people know)
-==============================================================
 
 
 1. RECOVER A DELETED FILE
@@ -113,10 +111,4 @@ zram creates compressed swap inside RAM itself. It makes a big
 difference on low-RAM machines.
 
     sudo modprobe zram
-    # or use your distro's zram-generator / zram-tools package
-
-
-==============================================================
- END
-==============================================================
-
+    # or use your distro's zram-generator / zram-tools packge
