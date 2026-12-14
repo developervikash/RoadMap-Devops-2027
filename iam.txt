@@ -1,0 +1,30 @@
+AWS IAM (Identity and Access Management)
+========================================
+ 
+AWS IAM is a service that controls who (authentication) can access AWS
+resources and what they can do (authorization).
+ 
+MAIN COMPONENTS
+---------------
+- Users:    Permanent identity for a person or application
+            (username/password, access keys).
+- Groups:   A collection of users; permissions are attached to the group.
+- Roles:    Identity with temporary credentials; can be assumed by AWS
+            services, users, or external accounts.
+- Policies: JSON documents that define permissions
+            (Effect, Action, Resource, Condition).
+ 
+KEY POINTS
+----------
+- IAM is a global service (not region-specific) and is free.
+- Everything is denied by default; an explicit Deny always overrides Allow.
+- The root user has full access to the account and should not be used
+  for daily tasks.
+ 
+BEST PRACTICES
+--------------
+- Follow the principle of least privilege.
+- Enable MFA.
+- Use roles instead of long-term access keys.
+- Rotate access keys regularly.
+ 
