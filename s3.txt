@@ -1,0 +1,29 @@
+Amazon S3 (Simple Storage Service)
+
+S3 AWS ki object storage service hai. Isme aap koi bhi file (image, video, backup, log, dataset) kitni bhi matra me store kar sakte ho, aur internet se kahin se bhi access kar sakte ho.
+
+Basic Concepts
+Term	Matlab
+Bucket	Container jisme files store hoti hain. Naam globally unique hona chahiye (3-63 characters).
+Object	Bucket me rakhi file + uski metadata. Max size 5 TB.
+Key	Object ka unique naam/path, jaise photos/2026/pic.jpg.
+Region	Bucket jis AWS region me banta hai, data wahin rehta hai.
+Key Features
+Durability: 99.999999999% (11 nines)
+Availability: S3 Standard ke liye 99.99%
+Scalability: Storage limit nahi, objects ki sankhya unlimited
+Consistency: Strong read-after-write consistency
+Versioning: Object ke purane versions save rakhta hai
+Lifecycle Rules: Purani files automatically sasti class me move ya delete
+Encryption: Naye objects default SSE-S3 se encrypt hote hain
+Presigned URLs: Private file ka temporary link share karna
+Static Website Hosting: HTML/CSS/JS website host karna
+Storage Classes
+Class	Use Case
+S3 Standard	Frequently accessed data
+S3 Intelligent-Tiering	Access pattern pata nahi ho
+S3 Standard-IA	Kam access, par turant chahiye
+S3 One Zone-IA	Kam access, single AZ, sasta
+S3 Glacier Instant Retrieval	Archive, millisecond access
+S3 Glacier Flexible Retrieval	Archive, minutes se ghante
+S3 Glacier Deep Archive	Sabse sasta, long-term archive
