@@ -1,0 +1,54 @@
+# SCP: Local ↔ Ubuntu (EC2)
+
+Saari `scp` commands **local Mac terminal** se chalayein.
+
+- Online server path: `/home/ubuntu/` (Ubuntu par `pwd` se check karein)
+- Host: `ubuntu@ec2-108-130-141-30.eu-west-1.compute.amazonaws.com`
+
+## 1. Pehle key permission
+
+```bash
+chmod 400 /Users/vikash/Downloads/new_jeet_europe.pem
+```
+
+## 2. Local → Ubuntu (file: localtoubuntu.txt)
+
+```bash
+scp -i /Users/vikash/Downloads/new_jeet_europe.pem localtoubuntu.txt ubuntu@ec2-108-130-141-30.eu-west-1.compute.amazonaws.com:/home/ubuntu/
+```
+
+## 3. Ubuntu → Local (file: ubuntutolocal.txt)
+
+```bash
+scp -i /Users/vikash/Downloads/new_jeet_europe.pem ubuntu@ec2-108-130-141-30.eu-west-1.compute.amazonaws.com:/home/ubuntu/ubuntutolocal.txt .
+```
+
+## 4. Directory ke liye `-r`
+
+Local → Ubuntu:
+
+```bash
+scp -i /Users/vikash/Downloads/new_jeet_europe.pem -r folder-name ubuntu@ec2-108-130-141-30.eu-west-1.compute.amazonaws.com:/home/ubuntu/
+```
+
+Ubuntu → Local:
+
+```bash
+scp -i /Users/vikash/Downloads/new_jeet_europe.pem -r ubuntu@ec2-108-130-141-30.eu-west-1.compute.amazonaws.com:/home/ubuntu/folder-name .
+```
+
+## Remember
+
+- Single file: `-r` nahi. Directory: `-r` (naam se pehle).
+- `.` = local ka current folder.
+
+RSYNC
+5. Local to-> Ubuntu (rsync)
+rsync -e "ssh -i /Users/vikash/Downloads/new_jeet_europe.pem" -avz RoadMap-Devops-2027 ubuntu@ec2-108-130-141-30.eu-west-1.compute.amazonaws.com:/home/ubuntu
+
+ - `-e`: rsync ko batata hai ki kaunsa remote shell use karna hai (yahan `ssh`).
+- `-i`: SSH ko private key file (`.pem`) deta hai.
+- `-a`: archive mode, folder ko recursively permissions aur timestamps ke saath copy karta hai.
+- `-v`: verbose, transfer ki details dikhata hai.
+- `-z`: transfer ke time data compress karta hai.
+
