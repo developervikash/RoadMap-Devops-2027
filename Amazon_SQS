@@ -1,0 +1,33 @@
+Amazon SQS is a fully managed message queue. One part of your application puts a message in the queue, and another part picks it up and processes it later. The two parts do not need to run at the same time or at the same speed.
+
+Why use it?
+Decoupling: if the consumer goes down, messages wait in the queue.
+Traffic spikes: the queue absorbs sudden load.
+No servers: AWS runs and scales the queue.
+How it works
+A producer sends a message to the queue.
+A consumer receives it (polling).
+The message is hidden from other consumers for the visibility timeout.
+The consumer processes it and deletes it. If it is not deleted in time, it becomes visible again.
+Queue types
+Type	Ordering	Delivery	Best for
+Standard	Best effort	At least once (duplicates possible)	High throughput
+FIFO	Strict, within a message group	Exactly-once processing	Payments, orders
+
+Example (AWS CLI)
+bash
+aws sqs create-queue --queue-name orders
+
+aws sqs send-message --queue-url <QUEUE_URL> --message-body "Order #101"
+
+aws sqs receive-message --queue-url <QUEUE_URL> --wait-time-seconds 20
+
+aws sqs delete-message --queue-url <QUEUE_URL> --receipt-handle <RECEIPT_HANDLE>
+Real-life use case
+
+In an online store, the website puts each order in SQS and replies to the customer immediately. A background worker (for example AWS Lambda) then handles invoices and emails.
+
+Best practices
+Add a dead-letter queue for messages that keep failing.
+Use long polling (up to 20 seconds) to reduce empty requests and cost.
+Make consumers idempotent, so a duplicate message causes no harm.
