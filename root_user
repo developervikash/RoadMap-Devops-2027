@@ -1,0 +1,19 @@
+The AWS root user is the identity created when you first sign up for an AWS account, using your email and password. It has full, unrestricted access to everything in the account, including billing, and its permissions can't be limited with IAM policies.
+
+Things only the root user can do:
+
+Change account settings, such as the account name, email or root password
+Close the AWS account
+Change or cancel your AWS Support plan
+Restore IAM permissions if you lock yourself out
+View certain billing and tax documents
+
+Best practices:
+
+Don't use it for daily work. Create an IAM user (or use IAM Identity Center) with limited permissions instead.
+Turn on MFA (multi-factor authentication) for the root user right away.
+Don't create access keys for root. If any exist, delete them.
+Use a strong, unique password and a protected email address.
+Store the credentials safely and use them only for the tasks above.
+
+Think of the root user as the master key to your whole AWS account. If it leaks, anyone can run up huge bills or delete your resources.
