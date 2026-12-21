@@ -25,8 +25,7 @@ Now the real question: where does the journey start? Here's the roadmap (from Sh
 9️⃣ Deploy with GitOps (ArgoCD): whatever is in Git is what runs in production.
 🔟 Terraform: create cloud infrastructure with code, not manual clicks.
 1️⃣1️⃣ Observability (Prometheus, Grafana): metrics, logs, dashboards and alerts.
-1️⃣2️⃣ Agentic AI: use AI agents to debug incidents and automate repetitive ops work. This is the new skill for 2027.
-
+1️⃣2️⃣ Agentic AI: use AI agents to debug incidents and automate repetitive ops s.
 💡 My advice: don't jump straight to Kubernetes & AI. Start with Linux → Git → Docker → CI/CD → AWS and build a small project at each step
 - Linux Fundamentals
 - Git and GitHub
