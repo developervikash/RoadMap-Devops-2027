@@ -26,5 +26,4 @@ BEST PRACTICES
 - Follow the principle of least privilege.
 - Enable MFA.
 - Use roles instead of long-term access keys.
-- Rotate access keys regularly.
- 
+- Rotate access keys. 
