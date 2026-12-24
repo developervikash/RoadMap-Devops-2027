@@ -49,6 +49,5 @@ rsync -e "ssh -i /Users/vikash/Downloads/new_jeet_europe.pem" -avz RoadMap-Devop
  - `-e`: rsync ko batata hai ki kaunsa remote shell use karna hai (yahan `ssh`).
 - `-i`: SSH ko private key file (`.pem`) deta hai.
 - `-a`: archive mode, folder ko recursively permissions aur timestamps ke saath copy karta hai.
-- `-v`: verbose, transfer ki details dikhata hai.
-- `-z`: transfer ke time data compress karta hai.
-
+- `-v`: verbose, transfer ki details dikhata hai
+- `-z`: transfer ke time data compress karta hai
