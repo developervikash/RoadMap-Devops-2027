@@ -1,0 +1,11 @@
+**AWS (Amazon Web Services)** is Amazon's cloud computing platform. Instead of buying and running your own servers, you rent computing resources over the internet and usually pay for what you use. It launched its core services in 2006 and is the largest cloud provider, ahead of Microsoft Azure and Google Cloud.
+
+- **Compute:** EC2 gives you virtual servers, and Lambda runs code without you managing servers.
+- **Storage and databases:** S3 stores files, RDS runs relational databases like MySQL and PostgreSQL, and DynamoDB is a NoSQL database.
+- **Networking and security:** VPC creates private networks, CloudFront delivers content quickly worldwide, and IAM controls who can access what.
+- **AI and data:** Bedrock offers access to foundation models, SageMaker is for building machine learning models, and Redshift handles data warehousing.
+- **Infrastructure:** It runs in regions around the world, including Mumbai and Hyderabad in India. Each region has multiple availability zones, so apps can stay up if one fails.
+
+The main benefits are easy scaling and low upfront cost. The main catch is that bills can grow unexpectedly, so set up budget alerts if you try it.
+
+If by "hsort" you meant something specific rather than "short", such as a course or tool, tell me and I'll focus on that.
