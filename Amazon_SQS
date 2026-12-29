@@ -23,7 +23,7 @@ aws sqs send-message --queue-url <QUEUE_URL> --message-body "Order #101"
 aws sqs receive-message --queue-url <QUEUE_URL> --wait-time-seconds 20
 
 aws sqs delete-message --queue-url <QUEUE_URL> --receipt-handle <RECEIPT_HANDLE>
-Real-life use case
+Real-life use
 
 In an online store, the website puts each order in SQS and replies to the customer immediately. A background worker (for example AWS Lambda) then handles invoices and emails.
 
