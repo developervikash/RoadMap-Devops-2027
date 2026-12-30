@@ -1,0 +1,54 @@
+# AWS Time Capsule
+
+Write a message today and receive it by email on a future date. Fully serverless.
+
+> Status: project plan. Code is not written yet.
+
+## How It Works
+
+1. A `create-capsule` Lambda takes a message and an unlock date.
+2. The message is saved in an S3 bucket with Object Lock, so it cannot be deleted early.
+3. The Lambda creates a one-time schedule in EventBridge Scheduler.
+4. On that date, an `open-capsule` Lambda reads the message and sends it through Amazon SNS.
+
+```mermaid
+flowchart LR
+    U[User] --> C[create-capsule Lambda]
+    C --> S[(S3 + Object Lock)]
+    C --> E[EventBridge Scheduler]
+    E --> O[open-capsule Lambda]
+    S --> O
+    O --> N[SNS email]
+```
+
+## AWS Services
+
+| Service | Purpose |
+|---|---|
+| Lambda | Create and open capsules |
+| S3 | Store messages |
+| EventBridge Scheduler | Trigger on the unlock date |
+| SNS | Send the email |
+| IAM | Least-privilege roles |
+
+## Sample Input
+
+```json
+{
+  "message": "Did you finally learn AWS?",
+  "unlock_at": "2027-12-30T10:00:00"
+}
+```
+
+## Things to Note
+
+- The SNS email subscription must be confirmed before mail can arrive.
+- Object Lock needs versioning. Test with a short retention in Governance mode.
+- Object Lock stops deletion, not reading. Restrict read access with IAM.
+- Set a budget alert.
+
+## Roadmap
+
+- [ ] Infrastructure with AWS SAM
+- [ ] Lambda functions in Python
+- [ ] Simple web form
